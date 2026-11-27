@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100921">
+  <meta name="description" content="Discover mobile games, complete eligible goals and unlock rewards with Playstorm.">
+  <title>Playstorm — Play Games. Earn Rewards.</title>
+  <link rel="icon" type="image/webp" href="playstorm-icon.webp">
+  <link rel="preload" as="image" href="playstorm-icon.webp">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0e081c;
+      --bg2: #160b2e;
+      --card: #211535;
+      --card2: #2b1d44;
+      --text: #fffaff;
+      --muted: #c6b7df;
+      --muted2: #aa99c7;
+      --purple: #8e56ff;
+      --gold: #ffd85d;
+      --gold2: #ffc43d;
+      --green: #67e9b0;
+      --line: rgba(211,185,255,.16);
+      --shadow: 0 16px 38px rgba(0,0,0,.29);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: var(--bg); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: var(--font);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      background: radial-gradient(circle at 15% 0%, rgba(255,216,93,.13), transparent 25%),
+                  radial-gradient(circle at 85% 5%, rgba(140,72,255,.32), transparent 31%),
+                  linear-gradient(180deg, #160b31 0%, #0e081c 58%, #0b0817 100%);
+    }
+    a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #ffe27f; outline-offset: 3px; }
+    .wrap { width: 100%; max-width: 450px; padding: 13px 13px 128px; margin: 0 auto; }
+    .top { display: flex; align-items: center; gap: 11px; margin-bottom: 13px; }
+    .logo { width: 51px; height: 51px; border-radius: 17px; object-fit: cover; border: 1px solid rgba(255,255,255,.18); flex: 0 0 51px; box-shadow: 0 8px 22px rgba(97,48,222,.3); }
+    .brand { min-width: 0; }
+    .brand strong { display: block; font-size: 18px; font-weight: 900; letter-spacing: -.04em; }
+    .brand small { display: block; color: var(--muted); margin-top: 2px; font-size: 11px; font-weight: 700; }
+    .top-tag { margin-left: auto; white-space: nowrap; border-radius: 30px; border: 1px solid rgba(255,216,93,.25); background: rgba(255,216,93,.09); padding: 8px 10px; color: var(--gold); font-size: 10px; font-weight: 900; }
+    .panel { background: linear-gradient(155deg, rgba(52,35,79,.94), rgba(28,19,49,.97)); border: 1px solid var(--line); border-radius: 26px; padding: 16px; box-shadow: var(--shadow); margin-bottom: 12px; overflow: hidden; }
+    .hero { position: relative; padding: 19px 16px 15px; background: radial-gradient(circle at 95% 3%, rgba(255,216,93,.12), transparent 36%), linear-gradient(155deg,#36244f,#1c1331); }
+    .hero::after { content: "🎮"; position: absolute; right: 15px; top: 17px; font-size: 32px; transform: rotate(12deg); pointer-events: none; }
+    .eyebrow { display: inline-block; max-width: 82%; margin-bottom: 13px; padding: 7px 10px; border-radius: 30px; color: #ffe699; background: rgba(255,216,93,.1); border: 1px solid rgba(255,216,93,.24); font-size: 10px; font-weight: 900; letter-spacing: .025em; }
+    h1 { margin: 0 0 12px; font-size: clamp(35px, 9.5vw, 44px); font-weight: 950; letter-spacing: -.062em; line-height: .99; max-width: 360px; position: relative; z-index: 1; }
+    h1 span { color: var(--gold); text-shadow: 0 0 20px rgba(255,216,93,.14); }
+    .intro { font-size: 13px; line-height: 1.55; color: #e1d7f0; margin: 0 0 12px; }
+    .money-box { background: linear-gradient(135deg, rgba(255,216,93,.12), rgba(142,86,255,.15)); border: 1px solid rgba(255,216,93,.21); padding: 12px 13px; border-radius: 18px; margin-bottom: 13px; }
+    .money-box strong { display: block; font-size: 14px; color: #ffeba7; line-height: 1.4; margin-bottom: 5px; }
+    .money-box p { color: #e3d8f4; font-size: 12px; line-height: 1.45; margin: 0; }
+    .quick { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+    .quick-item { border-radius: 15px; border: 1px solid var(--line); background: rgba(255,255,255,.065); padding: 11px 6px; min-width: 0; text-align: center; }
+    .quick-item strong { display: block; font-size: 16px; font-weight: 950; color: #fff; }
+    .quick-item span { display: block; color: var(--muted); font-size: 10px; line-height: 1.25; margin-top: 4px; }
+    .hero-cta { margin-top: 13px; }
+    .primary-btn { min-height: 55px; border: 0; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; background: linear-gradient(180deg,#ffe47b,#ffc43c); color: #261829; border-radius: 16px; font-size: 15px; font-weight: 950; text-align: center; box-shadow: 0 12px 27px rgba(255,190,49,.2); transition: transform .15s, filter .15s; }
+    .primary-btn:hover { filter: brightness(1.035); }
+    .primary-btn:active { transform: scale(.982); }
+    .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 17px 3px 10px; }
+    .section-heading strong { font-size: 16px; font-weight: 900; letter-spacing: -.025em; }
+    .section-heading span { font-size: 10px; font-weight: 850; color: var(--gold); text-align: right; }
+    .games { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 9px; }
+    .game { border: 1px solid var(--line); background: #251a3b; border-radius: 22px; padding: 9px; box-shadow: var(--shadow); overflow: hidden; }
+    .game-image { display: grid; place-items: center; width: 100%; height: 138px; overflow: hidden; border-radius: 15px; background: linear-gradient(155deg,#352853,#1b1330); }
+    .game-image img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .game strong { display: block; font-size: 14px; letter-spacing: -.025em; margin: 10px 5px 3px; }
+    .game span { display: block; font-size: 10.5px; color: var(--muted); line-height: 1.35; margin: 0 5px 5px; }
+    .game-note { margin: 0 2px 13px; color: #b6a8ca; font-size: 10.5px; line-height: 1.45; }
+    .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
+    .way { min-height: 107px; padding: 13px; background: linear-gradient(155deg,rgba(255,255,255,.075),rgba(255,255,255,.035)); border: 1px solid var(--line); border-radius: 20px; }
+    .way .emoji { display: block; margin-bottom: 7px; font-size: 22px; }
+    .way strong { display: block; font-size: 13px; line-height: 1.25; }
+    .way p { color: var(--muted); font-size: 11px; line-height: 1.4; margin: 5px 0 0; }
+    .bonus { background: linear-gradient(125deg,#473044,#30233b); border-color: rgba(255,216,93,.35); }
+    .bonus[hidden] { display: none !important; }
+    .bonus-head { display: flex; align-items: center; gap: 12px; }
+    .bonus-value { min-width: 72px; border-radius: 17px; padding: 12px 9px; text-align: center; color: #2c1b2b; font-size: 25px; font-weight: 1000; background: var(--gold); }
+    .bonus h2 { font-size: 19px; line-height: 1.17; margin: 0 0 5px; }
+    .bonus p { font-size: 11.5px; color: #e0d0e6; line-height: 1.45; margin: 0; }
+    .steps { padding-top: 15px; padding-bottom: 9px; }
+    .steps h2 { margin: 0 0 8px; font-size: 18px; letter-spacing: -.035em; }
+    .step { display: grid; grid-template-columns: 36px minmax(0,1fr); gap: 11px; align-items: start; padding: 10px 0; }
+    .step + .step { border-top: 1px solid var(--line); }
+    .num { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 11px; color: var(--gold); background: rgba(255,216,93,.1); border: 1px solid rgba(255,216,93,.12); font-weight: 900; }
+    .step h3 { margin: 1px 0 4px; font-size: 13.5px; }
+    .step p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
+    .disclaimer { margin: 11px 6px 6px; color: var(--muted2); font-size: 10.5px; line-height: 1.5; text-align: center; }
+    footer { padding: 10px 5px; text-align: center; color: #9584b4; font-size: 10px; line-height: 1.8; }
+    footer a { color: #d7c6f0; text-decoration: underline; text-underline-offset: 2px; }
+    .sticky { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(10px,env(safe-area-inset-bottom)); width: min(450px,calc(100% - 24px)); z-index: 15; padding: 7px; border-radius: 23px; background: rgba(15,9,30,.94); border: 1px solid rgba(211,185,255,.19); backdrop-filter: blur(12px); box-shadow: 0 13px 40px rgba(0,0,0,.65); }
+    .sticky .primary-btn { min-height: 65px; border-radius: 17px; }
+    .sticky-btn-text { display: grid; text-align: left; gap: 3px; }
+    .sticky-btn-text strong { font-size: 18px; line-height: 1.07; }
+    .sticky-btn-text small { font-size: 11px; font-weight: 650; opacity: .8; }
+    .sticky-emoji { font-size: 25px; }
+    @media (max-width: 360px) { .wrap { padding-inline: 10px; } .top-tag { display: none; } .game-image { height: 113px; } h1 { font-size: 35px; } }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <img class="logo" src="playstorm-icon.webp" alt="Playstorm app icon" width="51" height="51">
+      <div class="brand"><strong>Playstorm</strong><small>Play games • Earn rewards</small></div>
+      <div class="top-tag">⚡ 200+ games*</div>
+    </header>
+
+    <section class="panel hero" aria-labelledby="hero-title">
+      <div class="eyebrow">🎮 Your playtime can earn rewards</div>
+      <h1 id="hero-title">Win money<br><span>by playing games.</span></h1>
+      <p class="intro">Discover mobile games, complete eligible in-game goals and collect Gems toward cash and gift card rewards.</p>
+      <div class="money-box">
+        <strong>Play games. Hit milestones. Unlock rewards.</strong>
+        <p>Choose from available games, follow each offer's instructions and earn Gems when qualifying tasks are completed.</p>
+      </div>
+      <div class="quick" aria-label="Playstorm highlights">
+        <div class="quick-item" id="bonusStat"><strong>$10</strong><span>Sign-up bonus†</span></div>
+        <div class="quick-item"><strong>Gems</strong><span>Reward points</span></div>
+        <div class="quick-item"><strong>Cash</strong><span>PayPal & gift cards</span></div>
+      </div>
+      <div class="hero-cta"><a class="primary-btn affiliate-link" href="https://taprkr.com/r/eyJ0IjoicGxheXN0b3JtLWNwaSIsInRpZCI6IjU4NzRhYzk4ZGQ4NTI0NWIzNTFjIiwidHMiOjE3OTU3OTQyNDg2MzV9" target="_self">Claim $10 sign-up bonus <span aria-hidden="true">→</span></a></div>
+    </section>
+
+    <div class="section-heading"><strong>Popular games</strong><span>Block Blast &amp; Subway Surfers</span></div>
+    <div class="games" aria-label="Popular mobile games">
+      <article class="game">
+        <div class="game-image"><img src="block-blast.webp" alt="Block Blast puzzle game artwork" loading="lazy" width="474" height="248"></div>
+        <strong>Block Blast</strong><span>Puzzle challenges &amp; levels</span>
+      </article>
+      <article class="game">
+        <div class="game-image"><img src="subway-surfers.webp" alt="Subway Surfers game artwork" loading="lazy" width="474" height="474"></div>
+        <strong>Subway Surfers</strong><span>Arcade action &amp; challenges</span>
+      </article>
+    </div>
+    <p class="game-note">Game availability and reward eligibility may differ by device, location and active offers. Check the requirements inside Playstorm.</p>
+
+    <div class="section-heading"><strong>Ways to earn rewards</strong><span>Play • Progress • Redeem</span></div>
+    <section class="ways" aria-label="Reward features">
+      <article class="way"><span class="emoji">🎮</span><strong>Choose a game</strong><p>Browse available titles inside the app.</p></article>
+      <article class="way"><span class="emoji">🏆</span><strong>Reach milestones</strong><p>Complete eligible levels and game tasks.</p></article>
+      <article class="way"><span class="emoji">💎</span><strong>Collect Gems</strong><p>Receive points after qualifying activity.</p></article>
+      <article class="way"><span class="emoji">💸</span><strong>Cash out</strong><p>Redeem when you meet reward requirements.</p></article>
+    </section>
+
+    <section class="panel bonus" id="bonusCard">
+      <div class="bonus-head">
+        <div class="bonus-value">$10</div>
+        <div>
+          <h2>Sign-up bonus†</h2>
+          <p>Sign up as a new user to claim the $10 welcome bonus. Eligibility and bonus terms apply.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel steps" aria-label="How it works">
+      <h2>How it works</h2>
+      <div class="step"><div class="num">1</div><div><h3>Open Playstorm</h3><p>Tap the button to visit the app offer and create an account if eligible.</p></div></div>
+      <div class="step"><div class="num">2</div><div><h3>Pick an eligible game</h3><p>Choose an available offer and complete the required objectives.</p></div></div>
+      <div class="step"><div class="num">3</div><div><h3>Earn Gems & redeem</h3><p>Collect qualifying rewards and cash out once the redemption requirements are met.</p></div></div>
+    </section>
+
+    <p class="disclaimer">†$10 sign-up bonus promoted for new users; eligibility, crediting and any withdrawal requirements depend on the offer terms. Game selection and rewards vary by country, device and availability. Gameplay alone does not guarantee cash; complete qualifying tasks to earn Gems and redeem eligible rewards.</p>
+    <footer>Independent promotional page · Not operated by Playstorm<br><a href="https://playstorm.app/" target="_self">Official Playstorm website</a></footer>
+  </main>
+
+  <div class="sticky">
+    <a class="primary-btn affiliate-link" href="https://taprkr.com/r/eyJ0IjoicGxheXN0b3JtLWNwaSIsInRpZCI6IjU4NzRhYzk4ZGQ4NTI0NWIzNTFjIiwidHMiOjE3OTU3OTQyNDg2MzV9" target="_self">
+      <span class="sticky-emoji" aria-hidden="true">🎮</span>
+      <span class="sticky-btn-text"><strong>Get your $10 bonus</strong><small>Sign up &amp; explore game rewards</small></span>
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  <script>
+    // ================================================
+    // CONFIGURATION — EDIT BEFORE RUNNING PAID ADS
+    // ================================================
+    // Your supplied Playstorm CPA link is installed.
+    // Tracking query parameters are carried through to the CTA.
+    const AFFILIATE_URL = 'https://taprkr.com/r/eyJ0IjoicGxheXN0b3JtLWNwaSIsInRpZCI6IjU4NzRhYzk4ZGQ4NTI0NWIzNTFjIiwidHMiOjE3OTU3OTQyNDg2MzV9';
+
+    // $10 sign-up bonus enabled based on your confirmation.
+    // Keep details aligned with your specific offer terms.
+    // ================================================
+
+    const query = new URLSearchParams(window.location.search);
+    document.querySelectorAll('.affiliate-link').forEach(function(link) {
+      const url = new URL(AFFILIATE_URL, window.location.origin);
+      query.forEach(function(value, key) {
+        if (!url.searchParams.has(key)) {
+          url.searchParams.append(key, value);
+        }
+      });
+      link.href = url.toString();
+    });
+  </script>
+</body>
+</html>
